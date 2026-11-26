@@ -1,0 +1,22 @@
+# InfinityFree (Apache) settings for the static site.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# Security headers (ignored silently if mod_headers is not available).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'"
+</IfModule>
+
+# HTTPS redirect: enable ONLY after the free SSL certificate is active in the InfinityFree
+# client area, otherwise the site becomes unreachable.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

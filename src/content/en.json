@@ -1,0 +1,184 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "site": {
+    "name": "Ualikhan Bisenev",
+    "skip": "Skip to main content",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "menu": "Menu",
+    "footer": "Built by Ualikhan Bisenev with an AI-assisted workflow. Hosted on InfinityFree.",
+    "privacyLink": "Privacy",
+    "sourceLink": "Source code"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "pages": {
+    "index": {
+      "title": "Ualikhan Bisenev — backend developer in training",
+      "description": "Personal website of Ualikhan Bisenev, a 4th-year Computer Systems and Software student at KBTU who wants to become a backend developer in Go or Django.",
+      "kicker": "Hello, I'm",
+      "h1": "Ualikhan Bisenev",
+      "intro": "I am a 4th-year student at KBTU (Kazakh-British Technical University) in Almaty, majoring in Computer Systems and Software.",
+      "goal": "I want to become a backend developer working with Go or Django.",
+      "ctaProjects": "See my projects",
+      "ctaContact": "Contact me",
+      "factsTitle": "Quick facts",
+      "facts": [
+        "School of Information Technology and Engineering, KBTU",
+        "Major: Computer Systems and Software, 4th year",
+        "Main stack so far: Python, Django, Django REST Framework, Docker",
+        "Based in Almaty, Kazakhstan"
+      ],
+      "nowTitle": "Right now",
+      "now": "I am finishing my final year and looking for a summer backend internship after graduation.",
+      "sectionsTitle": "On this site",
+      "cards": {
+        "education": "KBTU, my major and the subjects I have completed.",
+        "projects": "Backend projects I built or contributed to, with links.",
+        "about": "Hobbies, achievements and plans.",
+        "contact": "E-mail, Telegram, GitHub and a contact form."
+      }
+    },
+    "education": {
+      "title": "Education — Ualikhan Bisenev",
+      "description": "Ualikhan Bisenev's education: KBTU, School of Information Technology and Engineering, Computer Systems and Software, and selected completed subjects.",
+      "h1": "Education",
+      "lead": "Where I study, what I studied before, and the subjects that shaped my interest in backend development.",
+      "universityTitle": "University",
+      "universityName": "Kazakh-British Technical University (KBTU), Almaty",
+      "schoolLabel": "School",
+      "schoolValue": "School of Information Technology and Engineering",
+      "majorLabel": "Major",
+      "majorValue": "Computer Systems and Software",
+      "yearLabel": "Year",
+      "yearValue": "4th year (final year)",
+      "previousTitle": "Before KBTU",
+      "previous": "I graduated from a lyceum in Almaty.",
+      "subjectsTitle": "Selected completed subjects",
+      "subjects": [
+        {
+          "name": "Backend development with Django",
+          "text": "Lectures are held as live coding and follow what backend work looks like in real teams; deadlines are strict, which taught me to plan my work."
+        },
+        {
+          "name": "Computer Networks",
+          "text": "An introduction to how networks work, from addressing to protocols, taught in a lively way and with high standards."
+        },
+        {
+          "name": "Operating Systems",
+          "text": "Processes, memory and file systems — one of the best-taught subjects of my studies."
+        },
+        {
+          "name": "Principles of Programming 1",
+          "text": "My first programming course at KBTU; the practice classes had an engaging format and helped me build a solid base."
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects — Ualikhan Bisenev",
+      "description": "Backend projects by Ualikhan Bisenev: QuickSkill, Booking Clone, Online Reading Tracker and a Blog API, with stack, role and GitHub links.",
+      "h1": "Projects",
+      "lead": "Public repositories I built or contributed to. Roles are described from my own commits.",
+      "kindLabel": "Type",
+      "roleLabel": "My part",
+      "stackLabel": "Stack",
+      "repoLink": "Repository on GitHub",
+      "items": [
+        {
+          "name": "QuickSkill",
+          "kind": "Team project",
+          "summary": "A platform where students create short mini-courses on university subjects and share them with classmates, with a Q&A forum, ratings and author profiles.",
+          "role": "Main contributor to the repository: course covers and reviews, restructuring the project into backend and frontend, CI fixes and deployment.",
+          "stack": "Django, Django REST Framework, SimpleJWT, PostgreSQL, Angular",
+          "url": "https://github.com/ARDEVIE/QuickSkill"
+        },
+        {
+          "name": "Booking Clone",
+          "kind": "Team project",
+          "summary": "A simplified apartment-booking backend with users, apartments, bookings, reviews and notifications.",
+          "role": "Docker setup, Redis rate limiting, localization, production database settings and deployment fixes.",
+          "stack": "Django, Django REST Framework, Redis, Celery, Docker",
+          "url": "https://github.com/5ar1ja/booking-clone"
+        },
+        {
+          "name": "Online Reading Tracker",
+          "kind": "Team project",
+          "summary": "A web app for browsing and reading books, tracking reading progress and leaving reviews.",
+          "role": "The REST API: DRF endpoints, serializers, token authentication and Postman requests.",
+          "stack": "Django, Django REST Framework, SQLite",
+          "url": "https://github.com/gorePisatel/Online-Reading-Tracker"
+        },
+        {
+          "name": "Blog API",
+          "kind": "Individual project",
+          "summary": "A blog REST API with real-time notifications over WebSocket and SSE and background tasks.",
+          "role": "Built on my own as a course assignment.",
+          "stack": "Django, Django Channels, Celery, Redis, nginx, Docker Compose",
+          "url": "https://github.com/gorePisatel/blog-api-hw4"
+        }
+      ]
+    },
+    "about": {
+      "title": "About — Ualikhan Bisenev",
+      "description": "Hobbies, achievements and future plans of Ualikhan Bisenev: web novels, acting, singing, Work and Travel USA and the goal of becoming a backend developer.",
+      "h1": "About me",
+      "interestsTitle": "Hobbies and interests",
+      "interests": [
+        { "name": "Web novels", "text": "Reading web novels is how I spend most of my free time." },
+        { "name": "Acting", "text": "I am a big fan of acting and enjoy watching how actors build a character." },
+        { "name": "Singing", "text": "I love to sing." },
+        { "name": "Character parodies", "text": "I like to parody characters from films and series — it is my favourite way to make friends laugh." }
+      ],
+      "achievementsTitle": "Achievements and experience",
+      "achievementsNote": "I do not take part in many competitions, so this list is short and honest.",
+      "achievements": [
+        "Took part in the Work and Travel programme in the USA and worked there for three months.",
+        "Graduated from a lyceum in Almaty and was admitted to KBTU."
+      ],
+      "plansTitle": "Plans",
+      "plans": "After I graduate and close all my study matters, I want to do a summer internship as a backend developer and then grow in Go or Django development."
+    },
+    "contact": {
+      "title": "Contact — Ualikhan Bisenev",
+      "description": "How to contact Ualikhan Bisenev: university e-mail, Telegram, GitHub and a contact form. Includes the site's privacy statement.",
+      "h1": "Contact",
+      "lead": "The quickest way to reach me is Telegram or my university e-mail.",
+      "channelsTitle": "Contacts",
+      "emailLabel": "E-mail",
+      "telegramLabel": "Telegram",
+      "githubLabel": "GitHub",
+      "formTitle": "Write to me",
+      "formNote": "The form does not send anything to a server. It opens your own e-mail app with the message ready to send.",
+      "nameLabel": "Your name",
+      "messageLabel": "Message",
+      "send": "Open in my e-mail app",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "nameLength": "The name must be 2 to 60 characters long.",
+        "messageRequired": "Please write a message.",
+        "messageLength": "The message must be 10 to 1000 characters long."
+      },
+      "mailSubject": "Message from your website",
+      "opened": "Your e-mail app should open now. If nothing happens, write to the address above.",
+      "privacyTitle": "Privacy statement",
+      "privacy": [
+        "This site sets no cookies and uses no analytics or third-party scripts.",
+        "Your browser stores only your language choice (localStorage, key \"lang\").",
+        "The contact form does not collect or store your data — it opens your e-mail app.",
+        "I do not publish my phone number, address, grades or documents here.",
+        "The hosting provider (InfinityFree) may keep standard server logs, such as IP addresses."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist.",
+    "back": "Go to the home page"
+  }
+}

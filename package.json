@@ -1,0 +1,17 @@
+{
+  "name": "ualikhan-bisenev-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual (KK/RU/EN) static personal website for TSIS #01",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node tests/check-site.mjs",
+    "test:browser": "node tests/browser-checks.mjs",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1 --directory dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
