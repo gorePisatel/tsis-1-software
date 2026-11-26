@@ -10,7 +10,9 @@ export const CONTACT = {
   telegram: "nya_senpaii",
   github: "gorePisatel",
 };
-export const REPO_URL = "https://github.com/gorePisatel";
+
+// Full language names, used as hidden text next to the KK/RU/EN codes (set by build.mjs).
+export const LANG_NAMES = {};
 
 export function esc(value) {
   return String(value)
@@ -32,7 +34,7 @@ function header(t, page) {
   ).join("");
   const langs = LANGS.map((l) => {
     const href = `../${l}/${page === "index" ? "" : `${page}.html`}`;
-    const label = l.toUpperCase();
+    const label = `${l.toUpperCase()}<span class="visually-hidden"> ${esc(LANG_NAMES[l] ?? "")}</span>`;
     return l === t.lang
       ? `<li><a href="${href}" lang="${l}" hreflang="${l}" aria-current="true" data-lang="${l}">${label}</a></li>`
       : `<li><a href="${href}" lang="${l}" hreflang="${l}" data-lang="${l}">${label}</a></li>`;
@@ -52,7 +54,7 @@ function footer(t) {
   return `<footer class="site-footer">
   <div class="wrap footer-row">
     <p>© ${year} ${esc(t.site.name)}. ${esc(t.site.footer)}</p>
-    <p><a href="contact.html#privacy">${esc(t.site.privacyLink)}</a> · <a href="${REPO_URL}" rel="noopener">${esc(t.site.sourceLink)}</a></p>
+    <p><a href="contact.html#privacy">${esc(t.site.privacyLink)}</a> · <a href="https://github.com/${CONTACT.github}" rel="noopener">${esc(t.site.sourceLink)}</a></p>
   </div>
 </footer>`;
 }
@@ -72,7 +74,7 @@ export function layout(t, page, body) {
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="${esc(p.title)}">
   <meta property="og:description" content="${esc(p.description)}">
-  <meta property="og:locale" content="${t.lang}">
+  <meta property="og:locale" content="${esc(t.ogLocale)}">
   ${alternates}
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
@@ -233,6 +235,7 @@ export function renderContact(t) {
         </div>
         <button class="button" type="submit">${esc(p.send)}</button>
         <p class="status" id="cf-status" role="status"></p>
+        <p class="fallback" id="cf-fallback" hidden>${esc(p.mailtoFallback)} <a id="cf-mailto" href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>
       </form>
     </section>
   </div>

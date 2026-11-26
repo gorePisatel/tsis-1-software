@@ -1,6 +1,7 @@
 {
   "lang": "en",
   "langName": "English",
+  "ogLocale": "en_US",
   "site": {
     "name": "Ualikhan Bisenev",
     "skip": "Skip to main content",
@@ -9,7 +10,7 @@
     "menu": "Menu",
     "footer": "Built by Ualikhan Bisenev with an AI-assisted workflow. Hosted on InfinityFree.",
     "privacyLink": "Privacy",
-    "sourceLink": "Source code"
+    "sourceLink": "GitHub"
   },
   "nav": {
     "index": "Home",
@@ -130,10 +131,22 @@
       "h1": "About me",
       "interestsTitle": "Hobbies and interests",
       "interests": [
-        { "name": "Web novels", "text": "Reading web novels is how I spend most of my free time." },
-        { "name": "Acting", "text": "I am a big fan of acting and enjoy watching how actors build a character." },
-        { "name": "Singing", "text": "I love to sing." },
-        { "name": "Character parodies", "text": "I like to parody characters from films and series — it is my favourite way to make friends laugh." }
+        {
+          "name": "Web novels",
+          "text": "Reading web novels is how I spend most of my free time."
+        },
+        {
+          "name": "Acting",
+          "text": "I am a big fan of acting and enjoy watching how actors build a character."
+        },
+        {
+          "name": "Singing",
+          "text": "I love to sing."
+        },
+        {
+          "name": "Character parodies",
+          "text": "I like to parody characters from films and series — it is my favourite way to make friends laugh."
+        }
       ],
       "achievementsTitle": "Achievements and experience",
       "achievementsNote": "I do not take part in many competitions, so this list is short and honest.",
@@ -168,12 +181,13 @@
       "opened": "Your e-mail app should open now. If nothing happens, write to the address above.",
       "privacyTitle": "Privacy statement",
       "privacy": [
-        "This site sets no cookies and uses no analytics or third-party scripts.",
+        "The site's own code sets no cookies and uses no analytics or third-party scripts.",
         "Your browser stores only your language choice (localStorage, key \"lang\").",
         "The contact form does not collect or store your data — it opens your e-mail app.",
         "I do not publish my phone number, address, grades or documents here.",
-        "The hosting provider (InfinityFree) may keep standard server logs, such as IP addresses."
-      ]
+        "The hosting provider (InfinityFree) may keep standard server logs, such as IP addresses, and may set its own technical security cookie; the site's own code sets none."
+      ],
+      "mailtoFallback": "If your e-mail app did not open, use this link:"
     }
   },
   "notFound": {

@@ -51,7 +51,7 @@ function strings(value, path = "", out = []) {
   return out;
 }
 // Strings that are legitimately the same in every language (names, URLs, technologies).
-const SAME_OK = /(\.url|\.stack|\.name|telegramLabel|githubLabel|langName|\.lang)$/;
+const SAME_OK = /^\.pages\.projects\.items\.\d+\.(name|url|stack)$|^\.site\.sourceLink$|telegramLabel$|githubLabel$|^\.langName$|^\.lang$|^\.ogLocale$/;
 
 check("T-03", "content files have the same keys, no empty and no untranslated strings; Kazakh letters present", (bad) => {
   const ref = shape(content.en).join("\n");
@@ -66,6 +66,9 @@ check("T-03", "content files have the same keys, no empty and no untranslated st
         bad.push(`${l}${path} is identical to English: "${value}"`);
       }
     }
+  }
+  for (const l of LANGS) {
+    if (content[l].pages.education.subjects.length < 4) bad.push(`${l}.json: fewer than 4 subjects (AC-05)`);
   }
   const kkText = strings(content.kk).map(([, v]) => v).join(" ");
   if (!/[әғқңөұүі]/.test(kkText)) bad.push("kk.json contains no Kazakh-specific letters");
@@ -89,12 +92,12 @@ function hrefs(html) {
   return [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
 }
 check("T-05", "every internal link and asset resolves; every #anchor exists", (bad) => {
-  for (const rel of [...pagePaths, "index.html"]) {
+  for (const rel of [...pagePaths, "index.html", "404.html"]) {
     const html = read(rel);
     for (const h of hrefs(html)) {
       if (/^(https?:|mailto:)/.test(h)) continue;
       const [pathPart, anchor] = h.split("#");
-      let target = pathPart ? normalize(join(dirname(rel), pathPart)) : rel;
+      let target = !pathPart ? rel : pathPart.startsWith("/") ? normalize(pathPart.slice(1) || ".") : normalize(join(dirname(rel), pathPart));
       if (target.endsWith("/") || target === "." || existsSync(join(dist, target)) && statSync(join(dist, target)).isDirectory()) {
         target = join(target, "index.html");
       }
@@ -103,6 +106,13 @@ check("T-05", "every internal link and asset resolves; every #anchor exists", (b
         continue;
       }
       if (anchor && !read(target).includes(`id="${anchor}"`)) bad.push(`${rel}: missing anchor ${h}`);
+    }
+  }
+  // AC-04: every project card links to a public GitHub repository URL (reachability: T-21 on the deployed site).
+  for (const l of LANGS) {
+    for (const item of content[l].pages.projects.items) {
+      if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(item.url)) bad.push(`${l}: bad project URL ${item.url}`);
+      if (!read(`${l}/projects.html`).includes(`href="${item.url}"`)) bad.push(`${l}: project link ${item.url} not rendered`);
     }
   }
 });
@@ -138,13 +148,23 @@ check("T-07", "accessibility structure: skip link, one h1, main landmark, labell
   }
 });
 
+// R-01: terms that must never be published (e.g. the school name) live in the git-ignored file
+// .private-terms (one per line) or in PRIVATE_TERMS (comma-separated). Missing input fails the check.
+function privateTerms() {
+  const file = join(root, ".private-terms");
+  const raw = process.env.PRIVATE_TERMS ?? (existsSync(file) ? readFileSync(file, "utf8") : "");
+  return raw.split(/[\n,]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+}
+
 check("T-11", "privacy: no phone numbers, personal Gmail, school name, trackers or external scripts/styles/fonts", (bad) => {
+  const terms = privateTerms();
+  if (!terms.length) bad.push("no private terms given (.private-terms or PRIVATE_TERMS) — check cannot run");
   const files = [...pagePaths, "index.html", "404.html", "assets/main.js", "assets/style.css"];
   for (const rel of files) {
     const text = read(rel);
     if (/\+?7[\s(-]*7\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}|\b8\s?\(?7\d{2}/.test(text)) bad.push(`${rel}: looks like a phone number`);
     if (/gmail\.com/i.test(text)) bad.push(`${rel}: Gmail address published`);
-    // School-name check: the term is kept in the git-ignored .private-terms (literal removed from history)
+    for (const term of terms) if (text.toLowerCase().includes(term)) bad.push(`${rel}: private term #${terms.indexOf(term) + 1} published`);
     if (/google-analytics|gtag\(|googletagmanager|yandex\.ru\/metrika|document\.cookie/i.test(text)) bad.push(`${rel}: tracker or cookie code`);
     if (/<(script|link)[^>]+(src|href)="(https?:)?\/\/(?!github\.com|t\.me)/i.test(text)) bad.push(`${rel}: external script or stylesheet`);
     if (/@import\s+url\(|fonts\.googleapis/i.test(text)) bad.push(`${rel}: external font`);

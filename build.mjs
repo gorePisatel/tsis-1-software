@@ -2,13 +2,23 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LANGS, PAGES, RENDERERS, layout, render404, renderRoot } from "./src/templates.mjs";
+import { LANGS, LANG_NAMES, PAGES, RENDERERS, layout, render404, renderRoot } from "./src/templates.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
 const all = Object.fromEntries(
   LANGS.map((l) => [l, JSON.parse(readFileSync(join(root, "src", "content", `${l}.json`), "utf8"))])
 );
+
+// R-11: only https GitHub links may appear in project cards (content is author-controlled, but enforce it).
+for (const l of LANGS) {
+  LANG_NAMES[l] = all[l].langName;
+  for (const item of all[l].pages.projects.items) {
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(item.url)) {
+      throw new Error(`${l}.json: project URL not allowed: ${item.url}`);
+    }
+  }
+}
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);

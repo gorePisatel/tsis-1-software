@@ -1,4 +1,5 @@
-// Site behaviour: language memory, mobile menu, reveal animation and the mailto contact form.
+// Site behaviour: language memory, mobile menu and the mailto contact form.
+// The entrance animation is pure CSS and never hides content (D-01).
 // Loaded in <head> without defer so the "js" class is set before the first paint.
 (function () {
   "use strict";
@@ -33,31 +34,26 @@
       a.addEventListener("click", function () { saveLang(a.getAttribute("data-lang")); });
     });
 
-    // Mobile menu.
+    // Mobile menu; closes on Escape and when a link is chosen so it never covers the page (R-04).
     var button = document.querySelector(".menu-button");
     var nav = document.getElementById("site-nav");
     if (button && nav) {
+      var setOpen = function (open) {
+        button.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("is-open", open);
+      };
       button.addEventListener("click", function () {
-        var open = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!open));
-        nav.classList.toggle("is-open", !open);
+        setOpen(button.getAttribute("aria-expanded") !== "true");
       });
-    }
-
-    // Reveal animation (CSS skips it when the visitor prefers reduced motion).
-    var items = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: "0px 0px -5% 0px" });
-      items.forEach(function (el) { io.observe(el); });
-    } else {
-      items.forEach(function (el) { el.classList.add("is-visible"); });
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          button.focus();
+        }
+      });
     }
 
     // Contact form (FR-09): validate, then open the visitor's e-mail app. No data leaves the browser.
@@ -89,15 +85,25 @@
           }
         });
         status.textContent = "";
+        var fb = document.getElementById("cf-fallback");
+        if (fb) fb.hidden = true;
         if (firstInvalid) {
           firstInvalid.focus();
           return;
         }
-        var body = message.value.trim() + "\n\n— " + name.value.trim();
+        // RFC 6068: line breaks in a mailto body are CRLF (R-10).
+        var body = message.value.trim().replace(/\r?\n/g, "\r\n") + "\r\n\r\n— " + name.value.trim();
         var href = "mailto:" + d.to +
           "?subject=" + encodeURIComponent(d.subject) +
           "&body=" + encodeURIComponent(body);
         status.textContent = d.opened;
+        // Fallback link with the same prepared message, for devices without a mail handler (R-05).
+        var fallback = document.getElementById("cf-fallback");
+        var link = document.getElementById("cf-mailto");
+        if (fallback && link) {
+          link.href = href;
+          fallback.hidden = false;
+        }
         window.location.href = href;
       });
     }

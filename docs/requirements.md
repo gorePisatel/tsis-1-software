@@ -81,24 +81,31 @@ and commits refer to them.
 - **AC-09** Given the built site, When it is searched for phone numbers, the personal Gmail address and the school name, Then nothing is found; and the Contact page contains a privacy statement.
 
 **US-08** As a keyboard or screen-reader user, I want to use the site without a mouse, so that it is accessible to me.
-- **AC-10** Given I press Tab on any page, When focus moves, Then the first stop is the skip link, every focus is visible, and all form fields have labels.
+- **AC-10** Given I press Tab on any of the 15 content pages, When focus moves, Then the first stop is the skip link, every focus is visible, and all form fields have labels. (The root chooser and the 404 page have no repeated navigation, so WCAG 2.4.1 does not require a skip link there — clarified after review finding R-07.)
 
 ## 6. Prioritised backlog and iterations
 
-| Priority | Item | Covers | Iteration |
+| Priority | Item | Covers | Planned → actual iteration |
 |---|---|---|---|
 | 1 | Content file per language (truthful, reviewed) | FR-01…08, NFR-07/08 | 1 |
 | 2 | Templates and build script → static pages ×3 languages | FR-01…08, FR-11 | 1 |
 | 3 | Language selector on every page + root chooser with memory | FR-02, FR-10 | 1 |
 | 4 | Responsive layout, focus styles, skip link | NFR-01…03 | 1 |
 | 5 | Static test suite (links, lang, titles, key parity, privacy) | NFR-03/04/07/08 | 1 |
-| 6 | Contact form with trilingual validation | FR-09 | 2 |
+| 6 | Contact form with trilingual validation | FR-09 | 2 → 1 (generated with the first version) |
 | 7 | Browser tests (390/1280 px, language switching, form, keyboard) | NFR-01/03 | 2 |
 | 8 | Agentic code review and fixes | all | 2 |
 | 9 | `.htaccess` (charset, 404, headers), deployment to InfinityFree, HTTPS | NFR-05, FR-11 | 2 |
-| 10 | Subtle animations with reduced-motion fallback | brief "Enhancements" | 2 |
+| 10 | Subtle animations with reduced-motion fallback | brief "Enhancements" | 2 → 1 (scroll reveal), redone in 2 after D-01 |
 
-## 7. Teacher supervision checkpoints
+## 7. What changed between iterations
+
+| Iteration | Dates | Delivered | Changes caused by evidence |
+|---|---|---|---|
+| 1 | 2026-11-26 | Requirements, design, first usable site (`v0.1-first-output`), 19 tests | D-01 found in the first 390 px screenshot and reproduced by T-16 |
+| 2 | 2026-11-26 | Agentic review (12 findings), fixes, stronger tests, mutation check | R-01…R-12 decisions in `docs/ai/review.md`; AC-10 scope clarified; privacy statement made more precise |
+
+## 8. Teacher supervision checkpoints
 
 The brief defines five checkpoints. This table is filled in only with feedback that was actually given.
 

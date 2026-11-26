@@ -5,6 +5,7 @@
   --ink: #1d232a;
   --muted: #4a5560;
   --line: #dcd8cf;
+  --field-border: #857f73;
   --accent: #0f6b5c;
   --accent-ink: #ffffff;
   --accent-soft: #e3f1ed;
@@ -21,6 +22,7 @@
     --ink: #e8ecef;
     --muted: #a9b3bc;
     --line: #2e3842;
+    --field-border: #6b7785;
     --accent: #5fd3bd;
     --accent-ink: #0c1d19;
     --accent-soft: #17312c;
@@ -29,7 +31,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;
   background: var(--bg);
@@ -141,13 +143,14 @@ main:focus { outline: none; }
 label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
 input, textarea {
   width: 100%; font: inherit; color: var(--ink); background: var(--bg);
-  border: 1.5px solid var(--line); border-radius: 10px; padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--field-border); border-radius: 10px; padding: 0.6rem 0.75rem;
 }
 input:focus-visible, textarea:focus-visible { border-color: var(--accent); }
 [aria-invalid="true"] { border-color: #c0392b; }
 .error { color: #b3261e; font-size: 0.95rem; margin: 0.3rem 0 0; min-height: 1.2em; }
 @media (prefers-color-scheme: dark) { .error { color: #ff8a80; } [aria-invalid="true"] { border-color: #ff8a80; } }
 .status { margin-top: 0.75rem; color: var(--muted); min-height: 1.2em; }
+.fallback { margin: 0.25rem 0 0; }
 
 /* Footer */
 .site-footer { margin-top: 4rem; border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: 0.95rem; }
@@ -167,11 +170,15 @@ input:focus-visible, textarea:focus-visible { border-color: var(--accent); }
 .choice-title { color: var(--muted); }
 .page-404 .panel { text-align: left; max-width: 34rem; margin-inline: auto; }
 
-/* Reveal animation: only when JS runs and motion is allowed. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-  .js .reveal.is-visible { opacity: 1; transform: none; }
+/* Entrance animation (D-01 fix): a short CSS fade on load. Nothing depends on scrolling, so all
+   content is visible for print, full-page capture and assistive technology. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal { animation: rise 0.5s ease-out both; }
+  .cards .reveal:nth-child(2), .projects .reveal:nth-child(2) { animation-delay: 0.06s; }
+  .cards .reveal:nth-child(3), .projects .reveal:nth-child(3) { animation-delay: 0.12s; }
+  .cards .reveal:nth-child(4), .projects .reveal:nth-child(4) { animation-delay: 0.18s; }
 }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Mobile */
 @media (max-width: 760px) {

@@ -77,7 +77,7 @@ await check("T-09", "language switching keeps the page, sets lang, and the root 
   await fresh.close();
 });
 
-await check("T-10", "contact form: errors in the page language, focus on first invalid field, mailto on valid input", async (bad) => {
+await check("T-10", "contact form: localized errors and focus; valid input builds mailto to the KBTU address with subject and CRLF body", async (bad) => {
   const content = { kk: "Атыңызды енгізіңіз.", ru: "Пожалуйста, введите имя.", en: "Please enter your name." };
   for (const l of LANGS) {
     const page = await newPage(1280);
@@ -100,7 +100,16 @@ await check("T-10", "contact form: errors in the page language, focus on first i
     await page.waitForTimeout(300);
     const status = (await page.locator("#cf-status").textContent()).trim();
     if (!status) bad.push(`${l}: no status message after valid submit`);
-    if (await page.locator("#cf-status b").count()) bad.push(`${l}: message markup rendered as HTML`);
+    const href = await page.getAttribute("#cf-mailto", "href");
+    const subject = await page.getAttribute("#contact-form", "data-subject");
+    if (!href?.startsWith("mailto:b_ualikhan@kbtu.kz?")) bad.push(`${l}: mailto target is ${href}`);
+    else {
+      const q = new URLSearchParams(href.split("?")[1].replace(/\+/g, "%2B"));
+      if (q.get("subject") !== subject) bad.push(`${l}: subject is "${q.get("subject")}"`);
+      if (q.get("body") !== "Hello, this is a test message <b>bold?</b>\r\n\r\n— Test Visitor") bad.push(`${l}: body is ${JSON.stringify(q.get("body"))}`);
+    }
+    if (!(await page.locator("#cf-fallback").isVisible())) bad.push(`${l}: fallback link not shown`);
+    if (await page.locator("#contact-form b").count()) bad.push(`${l}: visitor markup rendered as HTML`);
     await page.close();
   }
 });
@@ -117,11 +126,13 @@ await check("T-14", "keyboard: first Tab reaches the skip link, which moves focu
     await page.keyboard.press("Enter");
     await page.waitForTimeout(100);
     if (!page.url().endsWith("#main")) bad.push(`${l}: skip link did not go to #main`);
+    const active = await page.evaluate(() => document.activeElement?.id);
+    if (active !== "main") bad.push(`${l}: focus is on "${active}" after the skip link, expected main`);
     await page.close();
   }
 });
 
-await check("T-15", "mobile menu: button toggles the navigation and aria-expanded; language selector always visible", async (bad) => {
+await check("T-15", "mobile menu: toggles nav and aria-expanded, closes on Escape, language selector always visible", async (bad) => {
   const page = await newPage(390);
   await page.goto(url("ru", "index"));
   const nav = page.locator("#site-nav");
@@ -130,6 +141,10 @@ await check("T-15", "mobile menu: button toggles the navigation and aria-expande
   await page.locator(".menu-button").click();
   if (!(await nav.isVisible())) bad.push("nav not visible after opening the menu");
   if ((await page.getAttribute(".menu-button", "aria-expanded")) !== "true") bad.push("aria-expanded not true");
+  await page.keyboard.press("Escape");
+  if (await nav.isVisible()) bad.push("Escape did not close the menu");
+  if ((await page.evaluate(() => document.activeElement?.className)) !== "menu-button") bad.push("focus not returned to the menu button");
+  await page.locator(".menu-button").click();
   await page.locator("#site-nav a", { hasText: "Проекты" }).click();
   await page.waitForLoadState();
   if (!page.url().endsWith("/ru/projects.html")) bad.push(`menu link went to ${page.url()}`);
@@ -142,7 +157,7 @@ await check("T-16", "all content is visible without scrolling events (full-page 
     for (const l of LANGS) {
       for (const p of PAGES) {
         await page.goto(url(l, p));
-        await page.waitForTimeout(150);
+        await page.waitForTimeout(900); // longer than the 0.5 s + 0.18 s entrance animation; no scrolling
         const hidden = await page.evaluate(() =>
           [...document.querySelectorAll(".reveal")].filter((el) => getComputedStyle(el).opacity === "0").length
         );
