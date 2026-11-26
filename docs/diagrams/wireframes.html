@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Low-fidelity wireframes — desktop and mobile</title>
+<style>
+  body { margin: 0; padding: 24px; font: 14px/1.35 -apple-system, "Segoe UI", Arial, sans-serif; background: #fff; color: #222; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  .row { display: flex; gap: 40px; align-items: flex-start; }
+  .frame { border: 2px solid #222; background: #fafafa; position: relative; }
+  .cap { font-weight: 600; margin: 0 0 6px; }
+  .box { border: 1.5px dashed #555; background: #fff; margin: 8px; padding: 6px 8px; color: #444; }
+  .bar { display: flex; justify-content: space-between; align-items: center; }
+  .pill { border: 1.5px solid #555; border-radius: 12px; padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px; }
+  .grid2 .box { margin: 0; height: 70px; }
+  .note { font-size: 12px; color: #666; }
+</style>
+<div id="w">
+<h1>Low-fidelity wireframes — Home and Projects (same grid on every page)</h1>
+<div class="row">
+  <div>
+    <p class="cap">Desktop, 1280 px</p>
+    <div class="frame" style="width:640px">
+      <div class="box bar"><span>[skip link] · UB monogram · Ualikhan Bisenev</span><span>Home · Education · Projects · About · Contact <span class="pill">KK</span><span class="pill">RU</span><span class="pill">EN</span></span></div>
+      <div class="box" style="height:90px">HERO: name (h1) · one-line intro · goal "backend developer (Go / Django)" · [Projects] [Contact] buttons</div>
+      <div class="grid2"><div class="box">Quick facts: KBTU · major · 4th year</div><div class="box">Now: looking for a summer backend internship</div></div>
+      <div class="grid2"><div class="box">Section card → Education</div><div class="box">Section card → Projects</div><div class="box">Section card → About</div><div class="box">Section card → Contact</div></div>
+      <div class="box">FOOTER: © year · privacy statement link · GitHub</div>
+    </div>
+  </div>
+  <div>
+    <p class="cap">Mobile, 390 px</p>
+    <div class="frame" style="width:220px">
+      <div class="box bar"><span>UB · Ualikhan</span><span>☰</span></div>
+      <div class="box" style="font-size:12px">KK · RU · EN (always visible)</div>
+      <div class="box" style="height:110px">HERO: name · intro · goal · buttons stacked</div>
+      <div class="box">Quick facts</div>
+      <div class="box">Now</div>
+      <div class="box">Card → Education</div>
+      <div class="box">Card → Projects</div>
+      <div class="box">Card → About</div>
+      <div class="box">Card → Contact</div>
+      <div class="box">FOOTER</div>
+    </div>
+    <p class="note">Navigation folds into a menu button; the language<br>selector stays visible so no visitor gets lost (FR-02).</p>
+  </div>
+</div>
+</div>
+</html>

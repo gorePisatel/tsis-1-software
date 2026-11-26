@@ -1,0 +1,10 @@
+flowchart TD
+    ROOT["/ — language chooser"] --> EN["/en/ Home"] & RU["/ru/ Главная"] & KK["/kk/ Басты бет"]
+    subgraph Each language ["same five pages in every language"]
+        HOME["index.html — Home: intro, goal, quick facts"] --> EDU["education.html — KBTU, major, lyceum, subjects"]
+        HOME --> PRJ["projects.html — 4 GitHub projects"]
+        HOME --> ABT["about.html — hobbies, achievements, plans"]
+        HOME --> CON["contact.html — links, form, privacy"]
+    end
+    EN & RU & KK --> HOME
+    NF["404.html — trilingual, links to all homes"]

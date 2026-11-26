@@ -1,0 +1,25 @@
+sequenceDiagram
+    title Language switch and remembered choice (FR-02, FR-10)
+    actor V as Visitor
+    participant B as Browser
+    participant H as InfinityFree (static files)
+    participant LS as localStorage
+
+    V->>B: open https://<subdomain>/
+    B->>H: GET /index.html
+    H-->>B: language chooser (KK / RU / EN links)
+    B->>LS: read "lang"
+    alt a language was chosen before
+        LS-->>B: "ru"
+        B->>H: GET /ru/index.html
+    else first visit
+        LS-->>B: null
+        V->>B: click "Қазақша"
+        B->>LS: save "lang" = "kk"
+        B->>H: GET /kk/index.html
+    end
+    H-->>B: page with lang="kk"
+    V->>B: on /kk/projects.html click "EN"
+    B->>LS: save "lang" = "en"
+    B->>H: GET /en/projects.html (same page, other language)
+    H-->>B: page with lang="en"

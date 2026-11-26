@@ -1,0 +1,28 @@
+flowchart LR
+    %% Component diagram: how content, templates and assets become the deployed site
+    subgraph SRC["Source (Git repository)"]
+        C1["src/content/en.json"]
+        C2["src/content/ru.json"]
+        C3["src/content/kk.json"]
+        T["src/templates.mjs<br/>layout() + 5 page renderers"]
+        A["src/assets/<br/>style.css · main.js · favicon.svg"]
+        HT["src/.htaccess"]
+    end
+    BUILD["build.mjs<br/>(Node.js, no dependencies)"]
+    subgraph DIST["dist/ (uploaded to htdocs)"]
+        R["index.html<br/>language chooser"]
+        P["en/ ru/ kk/<br/>index · education · projects · about · contact"]
+        E["404.html"]
+        AS["assets/"]
+        H2[".htaccess"]
+    end
+    TEST["tests/<br/>check-site.mjs (static)<br/>browser-checks.mjs (Playwright)"]
+    HOST["InfinityFree<br/>Apache + free SSL"]
+
+    C1 & C2 & C3 --> BUILD
+    T --> BUILD
+    A --> BUILD
+    HT --> BUILD
+    BUILD --> R & P & E & AS & H2
+    DIST --> TEST
+    DIST -->|File Manager / FTP upload| HOST
