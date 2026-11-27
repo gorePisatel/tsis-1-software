@@ -9,9 +9,9 @@ the saved logs in `docs/evidence/` (local: `browser-local-final.log`, `static-ch
 | AC-01 intro above the fold | FR-01, US-01 | T-04 (title/description), T-20 manual visual check of `en-index-1280.png` | Passed | Passed |
 | AC-02 switch language on any page | FR-02, NFR-08 | T-06 (all 15 pages × 3 links), T-09 (click KK→EN→RU on Projects), T-19 (Firefox, WebKit) | Passed | Passed |
 | AC-03 root remembers language | FR-10 | T-09 (root redirects to remembered `ru`) | Passed | Passed |
-| AC-04 project cards with role, stack, link | FR-05, US-03 | T-05 (project URLs rendered, GitHub format), manual check of GitHub links (T-21) | Passed | Passed (T-21 manual: Pending) |
+| AC-04 project cards with role, stack, link | FR-05, US-03 | T-05 (project URLs rendered, GitHub format), manual check of GitHub links (T-21) | Passed | Passed (T-21 manual by the owner, 2026-11-27: Passed) |
 | AC-05 education and ≥4 subjects | FR-03, FR-04 | T-03 (4 subjects in every language), T-01 | Passed | Passed |
-| AC-06 valid form opens e-mail app | FR-09 | T-10 (mailto address, subject, CRLF body), T-22 manual: real e-mail app opens | Passed | Passed (T-22 manual: Pending) |
+| AC-06 valid form opens e-mail app | FR-09 | T-10 (mailto address, subject, CRLF body), T-22 manual: real e-mail app opens | Passed | Passed (T-22 manual by the owner, 2026-11-27: Passed) |
 | AC-07 invalid form → localized error + focus | FR-09, NFR-03 | T-10 (all three languages) | Passed | Passed |
 | AC-08 no horizontal scroll at 390 px | NFR-01, US-06 | T-08 (5 widths × 15 pages), T-15 (mobile menu) | Passed | Passed |
 | AC-09 no private data, privacy statement | NFR-04, US-07 | T-11 (phone, Gmail, school name, trackers, external resources) | Passed | Passed |

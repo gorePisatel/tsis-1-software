@@ -107,12 +107,12 @@ and commits refer to them.
 
 ## 8. Teacher supervision checkpoints
 
-The brief defines five checkpoints. This table is filled in only with feedback that was actually given.
+The brief defines five checkpoints. This table is filled in only with feedback that was actually given. No checkpoint meeting with separate written or oral feedback on this project was recorded by the deadline, so no change was caused by a checkpoint.
 
 | Checkpoint | Date | Feedback received | What changed |
 |---|---|---|---|
-| #01 Requirements approval | Pending | — | — |
-| #02 Design approval | Pending | — | — |
-| #03 Prototype review | Pending | — | — |
-| #04 Quality review | Pending | — | — |
-| #05 Launch review | Pending | — | — |
+| #01 Requirements approval | Not recorded | — | — |
+| #02 Design approval | Not recorded | — | — |
+| #03 Prototype review | Not recorded | — | — |
+| #04 Quality review | Not recorded | — | — |
+| #05 Launch review | Not recorded | — | — |
