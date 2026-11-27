@@ -21,6 +21,17 @@ const LABEL = process.env.RUN_LABEL ?? (BASE.includes("127.0.0.1") ? "local" : "
 const SHOTS = process.env.SHOT_DIR;
 const url = (lang, page) => `${BASE}${lang}/${page === "index" ? "" : `${page}.html`}`;
 
+// InfinityFree's free plan answers the first request of a new browser with a JavaScript anti-bot
+// page (aes.js, status 200, sets the cookie "__test") and only then serves the real page. Checks that
+// look at status codes or headers must first pass that page, like a real visitor's browser does.
+async function warmContext() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE);
+  await page.waitForLoadState("networkidle");
+  return { ctx, page };
+}
+
 const results = [];
 async function check(id, name, fn) {
   const problems = [];
@@ -177,33 +188,58 @@ await check("T-16", "all content is visible without scrolling events (full-page 
 });
 
 await check("T-17", "error handling: unknown page shows the trilingual 404 with links to every home page", async (bad, notes) => {
-  const page = await newPage(1280);
-  const resp = await page.goto(`${BASE}this-page-does-not-exist-${Date.now()}.html`);
-  const status = resp?.status();
-  const body = await page.content();
+  const { ctx, page } = await warmContext();
+  const missing = `${BASE}this-page-does-not-exist-${Date.now()}.html`;
+  const resp = await page.request.get(missing);
+  let html = await resp.text();
   if (BASE.includes("127.0.0.1")) {
     // python http.server ignores .htaccess, so check the 404 page directly and note the limitation.
-    notes.push(`local server returned ${status}; .htaccess ErrorDocument is checked on the deployed site`);
-    await page.goto(`${BASE}404.html`);
-  } else if (status !== 404) {
-    bad.push(`deployed site returned ${status} for a missing page`);
+    notes.push(`local server returned ${resp.status()}; .htaccess ErrorDocument is checked on the deployed site`);
+    html = await (await page.request.get(`${BASE}404.html`)).text();
+  } else {
+    if (resp.status() !== 404) bad.push(`deployed site returned ${resp.status()} for a missing page`);
+    notes.push(`deployed: ${resp.status()} for a missing page`);
   }
-  const html = BASE.includes("127.0.0.1") ? await page.content() : body;
   for (const l of LANGS) if (!html.includes(`href="/${l}/"`)) bad.push(`404 page lacks link to /${l}/`);
-  await page.close();
+  await ctx.close();
 });
 
-await check("T-18", "pages render Kazakh and Cyrillic text correctly (no replacement characters, UTF-8 served)", async (bad) => {
-  const page = await newPage(1280);
+await check("T-18", "pages render Kazakh and Cyrillic text correctly (no replacement characters, UTF-8 served)", async (bad, notes) => {
+  const { ctx, page } = await warmContext();
   for (const l of ["kk", "ru"]) {
-    const resp = await page.goto(url(l, "index"));
-    const ctype = resp?.headers()["content-type"] || "";
+    const resp = await page.request.get(url(l, "index"));
+    const ctype = resp.headers()["content-type"] || "";
+    await page.goto(url(l, "index"));
     const text = await page.evaluate(() => document.body.innerText);
-    if (text.includes("�") || /Ã|Ð|Ñ/.test(text)) bad.push(`${l}: mojibake in rendered text`);
+    if (text.includes("\uFFFD") || /Ã|Ð|Ñ/.test(text)) bad.push(`${l}: mojibake in rendered text`);
     if (l === "kk" && !/[әғқңөұүі]/.test(text)) bad.push("kk: Kazakh letters not rendered");
-    if (ctype && !/utf-8/i.test(ctype) && !BASE.includes("127.0.0.1")) bad.push(`${l}: Content-Type "${ctype}" without UTF-8`);
+    if (!BASE.includes("127.0.0.1")) {
+      if (!/utf-8/i.test(ctype)) bad.push(`${l}: Content-Type "${ctype}" without UTF-8`);
+      notes.push(`${l}: ${ctype}`);
+    }
   }
-  await page.close();
+  await ctx.close();
+});
+
+await check("T-24", "deployed site: HTTPS, every page and asset 200, security headers, cookies set by the host", async (bad, notes) => {
+  if (BASE.includes("127.0.0.1")) {
+    notes.push("Not run locally (needs the deployed site)");
+    return;
+  }
+  if (!BASE.startsWith("https://")) bad.push(`base URL is not HTTPS: ${BASE}`);
+  const { ctx, page } = await warmContext();
+  const paths = ["", "404.html", "assets/style.css", "assets/main.js", "assets/favicon.svg", ...LANGS.flatMap((l) => PAGES.map((p) => `${l}/${p === "index" ? "" : `${p}.html`}`))];
+  for (const p of paths) {
+    const r = await page.request.get(BASE + p);
+    if (r.status() !== 200) bad.push(`${p || "/"}: HTTP ${r.status()}`);
+    if (p.endsWith(".html") || p.endsWith("/") || p === "") {
+      const h = r.headers();
+      for (const k of ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"]) if (!h[k]) bad.push(`${p || "/"}: no ${k}`);
+    }
+  }
+  notes.push(`${paths.length} URLs`);
+  notes.push(`cookies after visit: ${(await ctx.cookies()).map((c) => c.name).join(", ") || "none"}`);
+  await ctx.close();
 });
 
 await browser.close();
